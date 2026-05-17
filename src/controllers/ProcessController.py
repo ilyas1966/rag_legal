@@ -1,9 +1,9 @@
 import os
 from langchain_community.document_loaders import TextLoader
-from langchain_community.document_loaders import PyMuPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from .BaseController import BaseController
 from helpers.lang import detect_language
+from helpers.pdf_loader import BidiAwarePDFLoader
 from models import ProcessingEnum
 
 
@@ -42,7 +42,7 @@ class ProcessController(BaseController):
             return TextLoader(file_path, encoding="utf-8")
 
         if file_ext == ProcessingEnum.PDF.value:
-            return PyMuPDFLoader(file_path)
+            return BidiAwarePDFLoader(file_path)
 
         return None
 
