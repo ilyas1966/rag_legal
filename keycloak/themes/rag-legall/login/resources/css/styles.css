@@ -1,0 +1,140 @@
+/* RAG Legall — custom login theme overrides
+ * Extends keycloak.v2 (PatternFly v5 based). We override the global
+ * design tokens so the page picks up our teal/zinc palette without
+ * having to rewrite the FreeMarker templates. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Palette */
+  --rl-bg: #fafafa;            /* zinc-50  */
+  --rl-card: #ffffff;
+  --rl-border: #e4e4e7;        /* zinc-200 */
+  --rl-text: #18181b;          /* zinc-900 */
+  --rl-text-muted: #71717a;    /* zinc-500 */
+  --rl-accent: #0d9488;        /* teal-600 */
+  --rl-accent-hover: #0f766e;  /* teal-700 */
+  --rl-danger: #dc2626;        /* red-600 */
+  --rl-radius: 10px;
+
+  /* Map onto PatternFly v5 tokens used by keycloak.v2 */
+  --pf-v5-global--primary-color--100: var(--rl-accent);
+  --pf-v5-global--primary-color--200: var(--rl-accent-hover);
+  --pf-v5-global--link--Color: var(--rl-accent);
+  --pf-v5-global--link--Color--hover: var(--rl-accent-hover);
+  --pf-v5-global--BackgroundColor--100: var(--rl-card);
+  --pf-v5-global--BackgroundColor--150: var(--rl-bg);
+  --pf-v5-global--Color--100: var(--rl-text);
+  --pf-v5-global--Color--200: var(--rl-text-muted);
+  --pf-v5-global--BorderColor--100: var(--rl-border);
+  --pf-v5-global--FontFamily--text: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --pf-v5-global--FontFamily--heading: "Inter", system-ui, sans-serif;
+}
+
+/* Arabic: switch the body font to Noto Naskh Arabic for proper rendering */
+html[lang="ar"],
+html[dir="rtl"] {
+  --pf-v5-global--FontFamily--text: "Noto Naskh Arabic", "Noto Sans Arabic", "Inter", system-ui, sans-serif;
+  --pf-v5-global--FontFamily--heading: "Noto Sans Arabic", "Inter", system-ui, sans-serif;
+}
+
+html, body {
+  background: var(--rl-bg);
+  color: var(--rl-text);
+  font-family: var(--pf-v5-global--FontFamily--text);
+}
+
+/* Login container & card */
+.login-pf body,
+.pf-v5-c-login,
+.pf-v5-c-login__main {
+  background: var(--rl-bg) !important;
+}
+
+.pf-v5-c-login__main,
+.login-pf-page-header,
+.card-pf {
+  background: var(--rl-card) !important;
+  border: 1px solid var(--rl-border) !important;
+  border-radius: var(--rl-radius) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06) !important;
+}
+
+/* Headline */
+#kc-page-title,
+.pf-v5-c-title {
+  color: var(--rl-text) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+}
+
+/* Inputs */
+input.pf-v5-c-form-control,
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+  background: #ffffff !important;
+  border: 1px solid var(--rl-border) !important;
+  border-radius: 8px !important;
+  color: var(--rl-text) !important;
+  padding: 0.625rem 0.75rem !important;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+input.pf-v5-c-form-control:focus,
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus {
+  border-color: var(--rl-accent) !important;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18) !important;
+  outline: none !important;
+}
+
+/* Primary button — match the app's solid zinc-900 CTA */
+.pf-v5-c-button.pf-m-primary,
+input[type="submit"].pf-v5-c-button,
+#kc-login {
+  background: var(--rl-text) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  padding: 0.625rem 1rem !important;
+  transition: background-color 120ms ease;
+}
+.pf-v5-c-button.pf-m-primary:hover,
+input[type="submit"].pf-v5-c-button:hover,
+#kc-login:hover {
+  background: #3f3f46 !important;  /* zinc-700 */
+}
+
+/* Secondary / link buttons */
+.pf-v5-c-button.pf-m-link,
+a {
+  color: var(--rl-accent) !important;
+}
+.pf-v5-c-button.pf-m-link:hover,
+a:hover {
+  color: var(--rl-accent-hover) !important;
+}
+
+/* Alerts */
+.pf-v5-c-alert.pf-m-danger {
+  border-inline-start: 3px solid var(--rl-danger) !important;
+  background: #fef2f2 !important;
+  color: #7f1d1d !important;
+  border-radius: 8px !important;
+}
+
+/* Footer / language switcher row */
+#kc-locale,
+.kc-dropdown {
+  font-size: 0.8125rem;
+}
+
+/* Tighten label/input spacing */
+label.pf-v5-c-form__label,
+.pf-v5-c-form__label-text {
+  color: var(--rl-text) !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem;
+}

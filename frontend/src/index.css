@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: applies to .dark and any descendant. Set .dark
+   on <html> via the useTheme hook. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+/* RTL: prefer Noto Sans Arabic when direction is right-to-left */
+html[dir="rtl"] body {
+  font-family: "Noto Sans Arabic", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Source chunk text may contain Arabic regardless of UI language.
+   Use Noto Naskh Arabic (traditional Naskh, designed for long-form
+   Arabic body text — much more readable than Noto Sans for legal
+   prose) with Amiri as a serif fallback. Inter handles any Latin
+   characters interleaved in the chunk. */
+.source-chunk,
+.source-chunk p {
+  font-family: "Noto Naskh Arabic", "Amiri", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "kern", "liga", "calt";
+  text-rendering: optimizeLegibility;
+}
+.source-chunk p {
+  unicode-bidi: plaintext;
+}
+
+/* Smooth scrollbar for chat areas */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+}
+
+/* Markdown prose styling for assistant messages */
+.prose-chat h1, .prose-chat h2, .prose-chat h3 {
+  font-weight: 600;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+}
+.prose-chat h1 { font-size: 1.25rem; }
+.prose-chat h2 { font-size: 1.125rem; }
+.prose-chat h3 { font-size: 1rem; }
+
+.prose-chat p {
+  margin-bottom: 0.5em;
+}
+.prose-chat p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-chat ul, .prose-chat ol {
+  padding-inline-start: 1.5em;
+  margin-bottom: 0.5em;
+}
+.prose-chat li {
+  margin-bottom: 0.25em;
+}
+
+.prose-chat code {
+  background: #f4f4f5;
+  padding: 0.125em 0.375em;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+}
+.dark .prose-chat code {
+  background: #27272a;
+  color: #e4e4e7;
+}
+.prose-chat pre {
+  background: #27272a;
+  color: #fafafa;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin-bottom: 0.5em;
+}
+.dark .prose-chat pre {
+  background: #18181b;
+}
+.prose-chat pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.prose-chat blockquote {
+  border-inline-start: 3px solid #d4d4d8;
+  padding-inline-start: 1em;
+  color: #71717a;
+  margin-bottom: 0.5em;
+}
+.dark .prose-chat blockquote {
+  border-inline-start-color: #52525b;
+  color: #a1a1aa;
+}
+
+.prose-chat strong {
+  font-weight: 600;
+}
+
+.prose-chat a {
+  color: #0d9488;
+  text-decoration: underline;
+}
+.dark .prose-chat a {
+  color: #2dd4bf;
+}
+
+/* Textarea auto-grow helper */
+.auto-grow-wrap {
+  display: grid;
+}
+.auto-grow-wrap::after {
+  content: attr(data-replicated-value) " ";
+  white-space: pre-wrap;
+  visibility: hidden;
+  grid-area: 1 / 1 / 2 / 2;
+}
+.auto-grow-wrap > textarea {
+  grid-area: 1 / 1 / 2 / 2;
+  resize: none;
+  overflow: hidden;
+}
+
+/* Toast slide-up animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
